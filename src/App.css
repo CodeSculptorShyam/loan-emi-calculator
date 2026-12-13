@@ -140,3 +140,16 @@ footer {
     gap: 25px;
   }
 }
+
+.error-message {
+  color: #dc2626;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 12px;
+  line-height: 1.5;
+}
+.field input::placeholder {
+  color: #9ca3af;
+  opacity: 1;
+}
+
