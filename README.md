@@ -32,7 +32,7 @@ Install Node.js and npm.
 
 Clone this repository:
 
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/CodeSculptorShyam/loan-emi-calculator.git
 
 
 Navigate to the project folder:
