@@ -1,16 +1,61 @@
-# React + Vite
+# Loan EMI Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive Loan EMI Calculator built with React to help users estimate monthly loan payments, total interest, and total repayment.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Calculate monthly EMI using the standard EMI formula.
+- Display total interest and total repayment.
+- Input fields for loan amount, annual interest rate, and loan tenure.
+- Interactive sliders for adjusting loan details.
+- Input validation with clear error messages.
+- Responsive design for desktop and mobile devices.
+- Indian Rupee currency formatting.
 
-## React Compiler
+## Technologies Used
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React
+- JavaScript
+- CSS
+- Vite
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Prerequisites
+
+Install Node.js and npm on your computer.
+
+### Installation
+
+1. Clone this repository:
+
+git clone https://github.com/CodeSculptorShyam/loan-emi-calculator
+
+2. Open the project directory:
+
+   cd loan-emi-calculator
+
+
+3. Install dependencies:
+
+   npm install
+
+
+4. Start the development server:
+
+   npm run dev
+
+
+5. Open the local URL displayed in your terminal.
+
+## How to Use
+
+1. Enter the loan amount.
+2. Enter the annual interest rate.
+3. Enter the loan tenure in years.
+4. Alternatively, adjust the sliders to change the loan details.
+5. Click **Calculate EMI** to view the estimated monthly EMI, total interest, and total repayment.
+
+## Disclaimer
+
+The results are estimates for planning purposes only. Actual loan payments may vary depending on the lender's terms, fees, and calculation methods.

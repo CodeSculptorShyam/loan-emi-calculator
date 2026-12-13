@@ -455,3 +455,10 @@ input {
     padding: 17px;
   }
 }
+.field-hint {
+  display: block;
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 6px;
+  font-weight: 500;
+}

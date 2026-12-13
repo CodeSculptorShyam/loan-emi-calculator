@@ -7,7 +7,10 @@ function App() {
   const [interest, setInterest] = useState('')
   const [tenure, setTenure] = useState('')
   const [results, setResults] = useState(null)
-  const [error, setError] = useState('')
+
+  const [amountError, setAmountError] = useState('')
+  const [interestError, setInterestError] = useState('')
+  const [tenureError, setTenureError] = useState('')
 
   const sliderAmount = Number(amount) || 500000
   const sliderInterest = interest === '' ? 8.5 : Number(interest)
@@ -17,29 +20,38 @@ function App() {
     const principal = Number(amount)
     const annualRate = Number(interest)
     const years = Number(tenure)
-
-    if (
-      amount.trim() === '' ||
-      interest.trim() === '' ||
-      tenure.trim() === '' ||
-      !Number.isFinite(principal) ||
-      !Number.isFinite(annualRate) ||
-      !Number.isFinite(years) ||
-      principal <= 0 ||
-      annualRate < 0 ||
-      years <= 0
-    ) {
-      setError(
-        'Enter a loan amount greater than zero, a non-negative interest rate, and a tenure greater than zero.'
-      )
-      setResults(null)
-      return
-    }
-
     const months = years * 12
 
-    if (!Number.isInteger(months)) {
-      setError('Enter a tenure that results in a whole number of months.')
+    const newAmountError =
+      amount.trim() === '' ||
+      !Number.isFinite(principal) ||
+      principal <= 0 ||
+      principal > 50000000
+        ? 'Enter a loan amount between ₹1 and ₹5 crore.'
+        : ''
+
+    const newInterestError =
+      interest.trim() === '' ||
+      !Number.isFinite(annualRate) ||
+      annualRate <= 0 ||
+      annualRate > 50
+        ? 'Enter an interest rate greater than 0% and up to 50%.'
+        : ''
+
+    const newTenureError =
+      tenure.trim() === '' ||
+      !Number.isFinite(years) ||
+      years <= 0 ||
+      years > 30 ||
+      !Number.isInteger(months)
+        ? 'Enter a tenure greater than 0 and up to 30 years, in whole months.'
+        : ''
+
+    setAmountError(newAmountError)
+    setInterestError(newInterestError)
+    setTenureError(newTenureError)
+
+    if (newAmountError || newInterestError || newTenureError) {
       setResults(null)
       return
     }
@@ -61,7 +73,6 @@ function App() {
       totalInterest: totalRepayment - principal,
       totalRepayment,
     })
-    setError('')
   }
 
   function formatCurrency(value) {
@@ -75,7 +86,10 @@ function App() {
   function updateField(setter, value) {
     setter(value)
     setResults(null)
-    setError('')
+
+    if (setter === setAmount) setAmountError('')
+    if (setter === setInterest) setInterestError('')
+    if (setter === setTenure) setTenureError('')
   }
 
   return (
@@ -108,6 +122,11 @@ function App() {
               value={amount}
               onChange={(e) => updateField(setAmount, e.target.value)}
             />
+
+            {amountError && (
+              <small className="field-hint">{amountError}</small>
+            )}
+
             <div className="slider-heading">
               <span>₹1 lakh</span>
               <strong>{formatCurrency(sliderAmount)}</strong>
@@ -120,7 +139,7 @@ function App() {
               min="100000"
               max="50000000"
               step="50000"
-              value={sliderAmount}
+              value={Math.min(50000000, Math.max(100000, sliderAmount))}
               onChange={(e) => updateField(setAmount, e.target.value)}
             />
           </div>
@@ -130,15 +149,20 @@ function App() {
             <input
               id="interest"
               type="number"
-              min="0"
+              min="0.1"
               max="50"
               step="0.1"
               placeholder="Enter interest rate (%)"
               value={interest}
               onChange={(e) => updateField(setInterest, e.target.value)}
             />
+
+            {interestError && (
+              <small className="field-hint">{interestError}</small>
+            )}
+
             <div className="slider-heading">
-              <span>0%</span>
+              <span>0.1%</span>
               <strong>{sliderInterest}%</strong>
               <span>20%</span>
             </div>
@@ -146,10 +170,10 @@ function App() {
               className="range-slider"
               aria-label="Adjust interest rate"
               type="range"
-              min="0"
+              min="0.1"
               max="20"
               step="0.1"
-              value={Math.min(20, Math.max(0, sliderInterest))}
+              value={Math.min(20, Math.max(0.1, sliderInterest))}
               onChange={(e) => updateField(setInterest, e.target.value)}
             />
           </div>
@@ -166,9 +190,16 @@ function App() {
               value={tenure}
               onChange={(e) => updateField(setTenure, e.target.value)}
             />
+
+            {tenureError && (
+              <small className="field-hint">{tenureError}</small>
+            )}
+
             <div className="slider-heading">
               <span>1 year</span>
-              <strong>{sliderTenure} {sliderTenure === 1 ? 'year' : 'years'}</strong>
+              <strong>
+                {sliderTenure} {sliderTenure === 1 ? 'year' : 'years'}
+              </strong>
               <span>30 years</span>
             </div>
             <input
@@ -183,11 +214,13 @@ function App() {
             />
           </div>
 
-          <button className="calculate-button" type="button" onClick={calculateEMI}>
+          <button
+            className="calculate-button"
+            type="button"
+            onClick={calculateEMI}
+          >
             Calculate EMI
           </button>
-
-          {error && <p className="error-message" role="alert">{error}</p>}
         </div>
 
         <div className="results-section">
