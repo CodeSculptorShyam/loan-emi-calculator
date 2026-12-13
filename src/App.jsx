@@ -101,7 +101,7 @@ function App() {
               type="number"
               min="0"
               step="0.1"
-              placeholder="Enter interest rate"
+              placeholder="Enter interest rate (%)"
               value={interest}
               onChange={(event) => setInterest(event.target.value)}
             />
@@ -114,7 +114,7 @@ function App() {
               type="number"
               min="0.0833333333"
               step="any"
-              placeholder="Enter Year"
+              placeholder="Enter tenure in years"
               value={tenure}
               onChange={(event) => setTenure(event.target.value)}
             />
