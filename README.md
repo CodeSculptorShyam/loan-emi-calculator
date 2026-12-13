@@ -1,16 +1,18 @@
 # Loan EMI Calculator
 
-A responsive Loan EMI Calculator built with React to help users estimate monthly loan payments, total interest, and total repayment.
+A responsive Loan EMI Calculator built with React and Vite to help users estimate monthly loan payments, total interest, and total repayment.
 
 ## Features
 
 - Calculate monthly EMI using the standard EMI formula.
 - Display total interest and total repayment.
-- Input fields for loan amount, annual interest rate, and loan tenure.
-- Interactive sliders for adjusting loan details.
-- Input validation with clear error messages.
-- Responsive design for desktop and mobile devices.
-- Indian Rupee currency formatting.
+- Enter loan amount, annual interest rate, and loan tenure.
+- Adjust loan details using interactive sliders.
+- Show field-specific validation messages in red.
+- Require a positive interest rate.
+- Validate loan amount, interest rate, and tenure.
+- Format currency in Indian Rupees (INR).
+- Responsive interface for desktop and mobile devices.
 
 ## Technologies Used
 
@@ -18,44 +20,49 @@ A responsive Loan EMI Calculator built with React to help users estimate monthly
 - JavaScript
 - CSS
 - Vite
+- Git and GitHub
 
 ## Getting Started
 
 ### Prerequisites
 
-Install Node.js and npm on your computer.
+Install Node.js and npm.
 
 ### Installation
 
-1. Clone this repository:
+Clone this repository:
 
-git clone https://github.com/CodeSculptorShyam/loan-emi-calculator
-
-2. Open the project directory:
-
-   cd loan-emi-calculator
+git clone YOUR_GITHUB_REPOSITORY_URL
 
 
-3. Install dependencies:
+Navigate to the project folder:
 
-   npm install
-
-
-4. Start the development server:
-
-   npm run dev
+cd loan-emi-calculator
 
 
-5. Open the local URL displayed in your terminal.
+Install dependencies:
+
+npm install
+
+
+Start the development server:
+
+npm run dev
+
+
+Open the local URL displayed in your terminal.
 
 ## How to Use
 
 1. Enter the loan amount.
-2. Enter the annual interest rate.
+2. Enter the annual interest rate greater than 0%.
 3. Enter the loan tenure in years.
-4. Alternatively, adjust the sliders to change the loan details.
-5. Click **Calculate EMI** to view the estimated monthly EMI, total interest, and total repayment.
+4. Alternatively, adjust the values using the sliders.
+5. Click **Calculate EMI**.
+6. Review the monthly EMI, total interest, and total repayment.
+
+Invalid fields display their own validation messages.
 
 ## Disclaimer
 
-The results are estimates for planning purposes only. Actual loan payments may vary depending on the lender's terms, fees, and calculation methods.
+This calculator provides estimates for planning purposes only. Actual loan payments and terms may vary by lender.
